@@ -83,7 +83,7 @@ docker run --rm \
   --tmpfs /tmp:size=8g,mode=1777 \
   -v $PWD:/data \
   ghcr.io/jaeyoonsung/dnmbcluster:latest \
-  run /data/my_genbanks
+  dnmbcluster run /data/my_genbanks
 ```
 
 Same command, local install:
