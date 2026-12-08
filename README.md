@@ -94,6 +94,21 @@ dnmbcluster run ./my_genbanks
 
 Outputs land in `./results/` by default.
 
+## Tested environment, install time and demo
+
+- **Tested on:** macOS 27.2 on an Apple M5 Pro (15 cores, 48 GB RAM); Docker 29.8.2 (image `ghcr.io/jaeyoonsung/dnmbcluster:latest`) and a conda environment from `env.yml` (Python 3.11, R 4.5.3, MMseqs2).
+- **Typical install time:** about 5 minutes for `docker pull` (about 6 GB), or about 2 minutes for the conda environment plus the Python and R packages.
+- **Demo data:** 10 *Geobacillus* GenBank files from the [BPGAconverter example](https://github.com/JAEYOONSUNG/BPGAconverter/tree/master/inst/extdata/example/Genbank).
+
+```bash
+git clone --depth 1 https://github.com/JAEYOONSUNG/BPGAconverter.git
+mkdir my_genbanks && cp BPGAconverter/inst/extdata/example/Genbank/*.gb* my_genbanks/
+```
+
+- **Demo run:** the Quick start command above on `my_genbanks`.
+- **Expected output:** `results/` with `comparative_genomics_10.xlsx`, `gene_presence_absence.csv`, `gene_presence_absence.Rtab`, `report.html` and 13 PDF figures in `plots/`.
+- **Expected run time:** about 1 minute with Docker and about 30 seconds with the local install (10 genomes). The 52-genome set of the reference gallery takes about 3–4 minutes with the local install.
+
 ## The identity threshold — the most important parameter
 
 `--identity` is the single knob that changes everything downstream —
